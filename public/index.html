@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <title>LocalIPHub</title>
+    <meta charset="utf-8">
+    <meta name="theme-color" content="#fff" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A local service that returns your public IP address">
+</head>
+
+<body>
+    <div style="text-align: center;">
+        <div>
+            <h1>LocalIPHub</h1>
+            <h2>Your public IP address is: <div id="ip"></div></h2>
+            <div>
+                Golang <a href="/api">API</a> is running locally and returns your public IP address
+            </div><br>
+            <div style="display: inline-block;">
+                API supports the following <code>accept</code> headers:
+                <ul>
+                    <li><code>application/json</code></li>
+                    <li><code>application/protobuf</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        fetch("/api", { headers: { 'accept': 'application/json' } })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("ip").innerHTML = data["ip"]
+            }).catch(err => {
+                msg = "There was a problem getting your IP address"
+                document.getElementById("ip").innerHTML = msg
+                console.error(err)
+            })
+    </script>
+</body>
+
+</html>
